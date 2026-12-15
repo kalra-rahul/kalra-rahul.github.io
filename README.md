@@ -29,5 +29,13 @@ npm run lint     # lint the codebase
 
 ## Deployment
 
-Every push to `main` triggers the workflow in `.github/workflows/deploy.yml`,
-which builds the site and publishes it to GitHub Pages.
+The site is published to GitHub Pages from the `gh-pages` branch.
+
+To rebuild and redeploy in one command:
+
+```bash
+npm run deploy
+```
+
+This builds the production bundle and pushes it to the `gh-pages` branch,
+which GitHub Pages serves at https://kalra-rahul.github.io/.
