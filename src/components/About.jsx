@@ -1,99 +1,89 @@
-import React from 'react'
-import MernStack from '../assets/mernstack.png'
-import Html from '../assets/Html.png'
-import Css from '../assets/CSS.png'
-import Javascript from '../assets/JS.png'
-import ReactLogo from '../assets/React.png'
-import ReduxLogo from '../assets/Redux.png'
-import Tailwind from '../assets/Tailwind Css.png'
-import Bootstrap from '../assets/Bootstrap.png'
-import NodeLogo from '../assets/NodeLogo.png'
-import Mongodb from '../assets/mongodb.svg'
-import Express from '../assets/Express.png'
-import NextJs from '../assets/NextJs.png'
+import { CheckCircle2, Globe2, Code2, Sparkles, ArrowRight } from "lucide-react";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+
+const highlights = [
+  { icon: Globe2, text: "Based in India, delivering to clients worldwide" },
+  { icon: Code2, text: "Full-Stack MERN + Java / Spring Boot expertise" },
+  { icon: Sparkles, text: "WordPress, SEO & performance for businesses" },
+  { icon: CheckCircle2, text: "Clear communication & on-time delivery" },
+];
 
 const About = () => {
-    return (
-        <div className='relative' id='about'>
-            <div className='bg-gray-100 py-12'>
-                <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-                    <div className='text-center'>
-                        <h2 className='text-base text-red-600 font-semibold tracking-wide uppercase'>About Me</h2>
-                        <p className='mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl'>Hi, I'm Rohit singh</p>
-                        <p className='mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto'>
-                            A Full-Stack Developer with expertise in web development, WordPress, SEO, and the MERN stack.
-                        </p>
-                    </div>
-                    <div className='mt-10'>
-                        <div className='grid grid-cols-1 gap-12 lg:grid-cols-2'>
-                            <div>
-                                <h3 className='text-2xl font-semibold text-gray-900'>My Journey</h3>
-                                <p className='mt-4 text-lg text-gray-600'>
-                                    I started my journey in web development with a passion for creating intuitive and scalable applications. With proficiency in the MERN stack (MongoDB, Express.js, React, and Node.js), I have built Projects such as a full-stack food ordering website , ajob portal, and even a LinkedIn clone. My projects demonstrate my ability to integrate poweful backend solutions with sleek, user-friendly frontend designs.
-                                </p>
-                                <img src={MernStack} alt="" className='p-2 rounded-lg w-52 mt-4' />
-                            </div>
-                            <div className='border border-red-200 rounded-lg md:p-7 py-7  flex flex-col gap-8 items-center shadow-lg shadow-red-300'>
-                                <h3 className='text-2xl font-semibold text-red-600'>Skills & Expertise</h3>
-                                <div className='flex items-center justify-center flex-wrap gap-3'>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={Html} alt="" className='w-10' />
-                                        <span className='font-semibold'>HTML</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={Css} alt="" className='w-8' />
-                                        <span className='font-semibold'>CSS</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={Javascript} alt="" className='w-10' />
-                                        <span className='font-semibold'>Javascript</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={ReactLogo} alt="" className='w-8 rounded-full' />
-                                        <span className='font-semibold'>React</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={ReduxLogo} alt="" className='w-8' />
-                                        <span className='font-semibold'>Redux</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={Tailwind} alt="" className='w-8 rounded-full' />
-                                        <span className='font-semibold'>Tailwind Css</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={Bootstrap} alt="" className='w-10' />
-                                        <span className='font-semibold'>Bootstrap</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={NodeLogo} alt="" className='w-10' />
-                                        <span className='font-semibold'>Node Js</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center  w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={Mongodb} alt="" className='w-10' />
-                                        <span className='font-semibold'>Mongodb</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={Express} alt="" className='w-10' />
-                                        <span className='font-semibold'>Express Js</span>
-                                    </div>
-                                    <div className='border border-red-300 flex items-center gap-1 w-max px-2 py-1 rounded-lg shadow-md shadow-red-300'>
-                                        <img src={NextJs} alt="" className='w-9' />
-                                        <span className='font-semibold'>Next Js</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div className='mt-12'>
-                        <h3 className='text-2xl font-semibold text-gray-900'>More About Me</h3>
-                        <p className='mt-4 text-lg text-gray-600'>
-                            Apart from coding, I am passionate about learning new technologies and keeping myself up-to-date with the latest trends in web development. I also run a YouTube channel where I teach Javascript, MERN Stack development, Wordpress and digital Marketing, helping others dive deep into the world of programming and technology.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    )
-}
+  return (
+    <section id="about" className="section">
+      <div className="container-x">
+        <div className="grid items-center gap-14 lg:grid-cols-2">
+          <Reveal>
+            <SectionHeading
+              align="left"
+              eyebrow="About Me"
+              title="Turning ideas into"
+              highlight="polished products."
+              description="I'm a full-stack developer who cares as much about how things look and feel as how they work under the hood."
+            />
 
-export default About
+            <p className="mt-6 max-w-xl text-slate-400">
+              For the past few years I've helped startups, agencies and founders ship
+              fast, reliable web applications. From MERN dashboards and e-commerce
+              storefronts to WordPress business sites, I handle the full journey —
+              design, build, and everything needed to launch with confidence.
+            </p>
+
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {highlights.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                  <Icon size={18} className="mt-0.5 shrink-0 text-accent-light" />
+                  <span className="text-sm text-slate-300">{text}</span>
+                </li>
+              ))}
+            </ul>
+
+            <button
+              onClick={() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" })}
+              className="btn-ghost mt-8"
+            >
+              See my work <ArrowRight size={16} />
+            </button>
+          </Reveal>
+
+          <Reveal delay={120} className="relative">
+            <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-accent-gradient opacity-10 blur-3xl" />
+
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-800/80 shadow-card backdrop-blur-xl">
+              <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
+                <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+                <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+                <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
+                <span className="ml-3 font-mono text-xs text-slate-500">about-me.js</span>
+              </div>
+              <pre className="overflow-x-auto p-6 font-mono text-[13px] leading-relaxed text-slate-300">
+<span className="text-accent-pink">const</span> <span className="text-sky-300">rahul</span> <span className="text-slate-400">=</span> {"{"}
+{"\n"}  <span className="text-emerald-300">role</span>: <span className="text-amber-200">"Full-Stack Developer"</span>,
+{"\n"}  <span className="text-emerald-300">stack</span>: [<span className="text-amber-200">"React"</span>, <span className="text-amber-200">"Node"</span>, <span className="text-amber-200">"MongoDB"</span>],
+{"\n"}  <span className="text-emerald-300">also</span>: [<span className="text-amber-200">"Java"</span>, <span className="text-amber-200">"Spring Boot"</span>, <span className="text-amber-200">"WordPress"</span>],
+{"\n"}  <span className="text-emerald-300">focus</span>: <span className="text-amber-200">"Clean code & great UX"</span>,
+{"\n"}  <span className="text-emerald-300">available</span>: <span className="text-fuchsia-300">true</span>,
+{"\n"}{"}"};
+              </pre>
+            </div>
+
+            <div className="absolute -bottom-6 -right-3 rounded-2xl border border-white/10 bg-ink-800/90 px-5 py-4 shadow-card backdrop-blur-xl animate-float">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-400/15 text-emerald-300">
+                  <CheckCircle2 size={20} />
+                </span>
+                <div>
+                  <div className="font-display text-sm font-bold text-white">Open to work</div>
+                  <div className="text-[11px] text-slate-400">Freelance & full-time</div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

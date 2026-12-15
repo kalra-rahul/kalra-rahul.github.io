@@ -1,120 +1,73 @@
-import React, { useRef, useState } from 'react';
-// Import Swiper React components
-import { Swiper, SwiperSlide } from 'swiper/react';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import { Quote, Star } from "lucide-react";
+import "swiper/css";
+import "swiper/css/pagination";
+import SectionHeading from "./SectionHeading";
+import { testimonials } from "../data";
 
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/pagination';
-
-
-
-// import required modules
-import { Autoplay, Pagination } from 'swiper/modules';
-import { Quote, Star } from 'lucide-react';
+const initials = (name) =>
+  name
+    .split(" ")
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join("");
 
 const Testimonials = () => {
+  return (
+    <section id="testimonials" className="section">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="Testimonials"
+          title="Loved by the people"
+          highlight="I build for"
+          description="Real feedback from founders, teams and clients I've had the pleasure of working with."
+        />
 
-    const testimonials = [
-        {
-            id: 1,
-            name: "Emily Johnson",
-            rating: 5,
-            text: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Culpa dolor, voluptatibus quos ipsam et est!"
-        },
-        {
-            id: 2,
-            name: "Michael Chen",
-            rating: 4,
-            text: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Culpa dolor, voluptatibus quos ipsam et est!"
-        },
-        {
-            id: 3,
-            name: "Sarah Thompson",
-            rating: 5,
-            text: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Culpa dolor, voluptatibus quos ipsam et est!"
-        },
-        {
-            id: 4,
-            name: "David Rodriguez",
-            rating: 5,
-            text: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Culpa dolor, voluptatibus quos ipsam et est!"
-        },
-        {
-            id: 5,
-            name: "Lisa Patel",
-            rating: 4,
-            text: "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Culpa dolor, voluptatibus quos ipsam et est!"
-        }
-    ]
-
-    return (
-        <div id='testimonials' className='py-10 bg-gray-100 relative' >
-            <h1 className='text-center text-2xl lg:text-4xl font-bold'>What our Customer Say</h1>
-            <div className='max-w-6xl mx-auto py-10 px-5'>
-                <Swiper
-                    style={{
-                        "--swiper-pagination-color": "#EF4444",
-                        "--swiper-pagination-bullet-inactive-color": "#999999",
-                        "--swiper-pagination-bullet-inactive-opacity": "1",
-                        "--swiper-pagination-bullet-size": "10px",
-                        "--swiper-pagination-bullet-horizontal-gap": "6px",
-                    }}
-                    modules={[Pagination, Autoplay]}
-                    loop={true}
-                    speed={600}
-                    autoplay={{ delay: 5000 }}
-                    slidesPerView={3}
-                    spaceBetween={30}
-                    breakpoints={{
-                        320: { slidesPerView: 1 },
-                        480: { slidesPerView: 1 },
-                        768: { slidesPerView: 2 },
-                        1024: { slidesPerView: 3 },
-                    }}
-                    pagination={{
-                        el: ".swiper-pagination",
-                        type: "bullets",
-                        clickable: true,
-                    }}
-                    className="mySwiper"
-                >
-                    {testimonials.map((item) => {
-                        return <SwiperSlide key={item.id}>
-                            <div className='border border-gray-400 shadow-md shadow-red-500 rounded-lg flex flex-col p-4'>
-                                {item.rating === 4 ? (
-                                    <div className='flex'>
-                                        <Star fill='true' />
-                                        <Star fill='true' />
-                                        <Star fill='true' />
-                                        <Star fill='true' />
-                                        <Star />
-                                    </div>
-                                ) : (
-                                    <div className='flex'>
-                                        <Star fill='true' />
-                                        <Star fill='true' />
-                                        <Star fill='true' />
-                                        <Star fill='true' />
-                                        <Star fill='true' />
-                                    </div>
-                                )}
-                                <p className='py-3'>{item.text}</p>
-                                <div className='flex justify-between items-center'>
-                                    <div>
-                                        <h3 className='font-semibold text-red-500 text-lg'>{item.name}</h3>
-                                        <p className='text-sm mt-1'>CEO, Webelite Builders</p>
-                                    </div>
-                                    <Quote className='text-red-400'/>
-                                </div>
-                            </div>
-                        </SwiperSlide>
-                    })}
-                    <div className='swiper-pagination my-10 gap-1 relative'></div>
-
-                </Swiper>
-            </div>
+        <div className="mt-14">
+          <Swiper
+            modules={[Pagination, Autoplay]}
+            loop
+            speed={700}
+            autoplay={{ delay: 4500, disableOnInteraction: false }}
+            spaceBetween={24}
+            pagination={{ clickable: true }}
+            breakpoints={{
+              320: { slidesPerView: 1 },
+              768: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+            }}
+            className="!pb-14"
+          >
+            {testimonials.map((t) => (
+              <SwiperSlide key={t.name} className="h-auto">
+                <div className="card flex h-full flex-col p-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex text-amber-400">
+                      {[...Array(t.rating)].map((_, i) => (
+                        <Star key={i} size={15} fill="currentColor" />
+                      ))}
+                    </div>
+                    <Quote size={26} className="text-accent/40" />
+                  </div>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-300">"{t.quote}"</p>
+                  <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-accent-gradient font-display text-sm font-bold text-white">
+                      {initials(t.name)}
+                    </span>
+                    <div>
+                      <div className="font-display text-sm font-semibold text-white">{t.name}</div>
+                      <div className="text-xs text-slate-400">{t.role}</div>
+                    </div>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
-    )
-}
+      </div>
+    </section>
+  );
+};
 
-export default Testimonials
+export default Testimonials;
