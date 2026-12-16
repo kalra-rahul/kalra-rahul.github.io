@@ -88,6 +88,9 @@ const ProjectCard = ({ project }) => (
           </span>
         ))}
       </div>
+      {project.credit && (
+        <p className="mt-3 text-[11px] text-slate-500">{project.credit}</p>
+      )}
     </div>
   </article>
 );
