@@ -25,7 +25,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "3+", label: "Years Experience" },
+  { value: "5+", label: "Years Experience" },
   { value: "25+", label: "Projects Delivered" },
   { value: "15+", label: "Happy Clients" },
   { value: "5.0", label: "Client Rating" },

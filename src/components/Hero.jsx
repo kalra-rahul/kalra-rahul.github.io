@@ -136,7 +136,7 @@ const Hero = () => {
               <Briefcase size={17} />
             </span>
             <div>
-              <div className="font-display text-sm font-bold text-white">3+ Years</div>
+              <div className="font-display text-sm font-bold text-white">5+ Years</div>
               <div className="text-[11px] text-slate-400">Experience</div>
             </div>
           </div>
