@@ -17,20 +17,42 @@ const Navbar = () => {
   const [active, setActive] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+    let offsets = [];
+    let raf = 0;
 
-      const fromTop = window.scrollY + 120;
-      let current = "home";
-      links.forEach((link) => {
+    const measure = () => {
+      offsets = links.map((link) => {
         const el = document.getElementById(link.id);
-        if (el && el.offsetTop <= fromTop) current = link.id;
+        return { id: link.id, top: el ? el.offsetTop : 0 };
       });
+    };
+
+    const update = () => {
+      raf = 0;
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      let current = "home";
+      for (const o of offsets) {
+        if (o.top <= y + 120) current = o.id;
+      }
       setActive(current);
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    measure();
+    update();
+    const settle = setTimeout(measure, 500);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      if (raf) cancelAnimationFrame(raf);
+      clearTimeout(settle);
+    };
   }, []);
 
   const go = (id) => {

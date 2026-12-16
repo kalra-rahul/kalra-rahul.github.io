@@ -15,11 +15,6 @@
 
   body {
     @apply bg-ink-900 font-sans text-slate-300 antialiased;
-    background-image:
-      radial-gradient(60rem 60rem at 85% -10%, rgba(168, 85, 247, 0.16), transparent 60%),
-      radial-gradient(45rem 45rem at 5% 0%, rgba(99, 102, 241, 0.14), transparent 55%),
-      radial-gradient(40rem 40rem at 50% 120%, rgba(236, 72, 153, 0.10), transparent 60%);
-    background-attachment: fixed;
     overflow-x: hidden;
   }
 
@@ -69,12 +64,20 @@
     background-size: 200% auto;
   }
 
+  .bg-fx {
+    @apply pointer-events-none fixed inset-0;
+    background-image:
+      radial-gradient(60rem 60rem at 85% -10%, rgba(168, 85, 247, 0.16), transparent 60%),
+      radial-gradient(45rem 45rem at 5% 0%, rgba(99, 102, 241, 0.14), transparent 55%),
+      radial-gradient(40rem 40rem at 50% 120%, rgba(236, 72, 153, 0.10), transparent 60%);
+  }
+
   .glass {
-    @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+    @apply rounded-2xl border border-white/10 bg-white/[0.04];
   }
 
   .card {
-    @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl transition duration-300;
+    @apply rounded-2xl border border-white/10 bg-white/[0.03] transition duration-300;
   }
 
   .card-hover {
@@ -120,7 +123,6 @@
     transform: translateY(28px);
     transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
   }
   .reveal.is-visible {
     opacity: 1;

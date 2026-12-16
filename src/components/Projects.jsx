@@ -25,15 +25,21 @@ const ProjectCard = ({ project }) => (
           src={project.image}
           alt={`${project.title} preview`}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
         />
       ) : (
         <GradientCover project={project} />
       )}
 
-      <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-ink-950/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
+      <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-ink-950/80 px-3 py-1 text-[11px] font-medium text-white">
         {project.category}
       </span>
+      {project.openSource && (
+        <span className="absolute right-3 top-3 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
+          Open Source
+        </span>
+      )}
 
       <div className="absolute inset-0 flex items-center justify-center gap-3 bg-ink-950/70 opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
         {project.live && (

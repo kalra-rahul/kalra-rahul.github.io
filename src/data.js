@@ -3,13 +3,15 @@ import Youtube from "./assets/Youtube.png";
 import Supercar from "./assets/Supercar.png";
 import Webelite from "./assets/Webelite.png";
 import Portfolio from "./assets/Portfolio.png";
+import ConversaAI from "./assets/ConversaAI.png";
+import SpringPetClinicAI from "./assets/SpringPetClinicAI.png";
 
 export const profile = {
   name: "Rahul Kalra",
   roles: [
     "Full-Stack Developer",
-    "MERN Stack Specialist",
-    "React & Node.js Engineer",
+    "MERN Stack Developer",
+    "React.js Engineer",
     "WordPress & SEO Expert",
   ],
   tagline:
@@ -44,6 +46,10 @@ export const marqueeItems = [
   "SEO",
   "Git",
   "REST APIs",
+  "OpenAI",
+  "Gemini AI",
+  "Spring AI",
+  "RAG",
 ];
 
 export const serviceItems = [
@@ -90,9 +96,9 @@ export const skillGroups = [
     skills: ["MongoDB", "MySQL", "Mongoose", "Redis"],
   },
   {
-    title: "Tools & Growth",
+    title: "Tools & AI",
     icon: "wrench",
-    skills: ["Git & GitHub", "WordPress", "SEO", "Figma", "Docker", "Vercel", "Netlify"],
+    skills: ["Git & GitHub", "WordPress", "SEO", "Docker", "AI / LLM APIs", "OpenAI & Gemini", "RAG"],
   },
 ];
 
@@ -128,6 +134,28 @@ export const journey = [
 ];
 
 export const projects = [
+  {
+    title: "Conversa — AI Chat Platform",
+    category: "AI · MERN",
+    desc: "A production-grade real-time MERN chat app with a personal Gemini AI assistant, Socket.IO messaging, AWS S3 image sharing and a polished TypeScript + Tailwind interface.",
+    image: ConversaAI,
+    tags: ["MERN", "Gemini AI", "Socket.IO", "TypeScript", "Docker"],
+    live: "https://conversa-chatting.netlify.app/",
+    github: "https://github.com/pankil-soni/conversa",
+    featured: true,
+    openSource: true,
+  },
+  {
+    title: "Spring PetClinic AI",
+    category: "AI · Java",
+    desc: "The official Spring PetClinic application enhanced with an AI chatbot powered by Spring AI and OpenAI — natural-language queries over live application data on a Spring Boot backend.",
+    image: SpringPetClinicAI,
+    tags: ["Java", "Spring Boot", "Spring AI", "OpenAI"],
+    live: "",
+    github: "https://github.com/spring-petclinic/spring-petclinic-ai",
+    featured: true,
+    openSource: true,
+  },
   {
     title: "SpicyBites",
     category: "Full-Stack",

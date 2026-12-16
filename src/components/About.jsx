@@ -50,7 +50,7 @@ const About = () => {
           <Reveal delay={120} className="relative">
             <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-accent-gradient opacity-10 blur-3xl" />
 
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-800/80 shadow-card backdrop-blur-xl">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-800 shadow-card">
               <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
                 <span className="h-3 w-3 rounded-full bg-rose-400/80" />
                 <span className="h-3 w-3 rounded-full bg-amber-400/80" />
@@ -68,7 +68,7 @@ const About = () => {
               </pre>
             </div>
 
-            <div className="absolute -bottom-6 -right-3 rounded-2xl border border-white/10 bg-ink-800/90 px-5 py-4 shadow-card backdrop-blur-xl animate-float">
+            <div className="absolute -bottom-6 -right-3 rounded-2xl border border-white/10 bg-ink-800 px-5 py-4 shadow-card animate-float">
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-400/15 text-emerald-300">
                   <CheckCircle2 size={20} />

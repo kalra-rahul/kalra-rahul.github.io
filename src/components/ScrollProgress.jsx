@@ -4,14 +4,34 @@ const ScrollProgress = () => {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => {
+    let total = 0;
+    let raf = 0;
+
+    const measure = () => {
       const h = document.documentElement;
-      const total = h.scrollHeight - h.clientHeight;
-      setProgress(total > 0 ? (h.scrollTop / total) * 100 : 0);
+      total = h.scrollHeight - h.clientHeight;
     };
-    onScroll();
+
+    const update = () => {
+      raf = 0;
+      setProgress(total > 0 ? Math.min(100, (window.scrollY / total) * 100) : 0);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    measure();
+    update();
+    const settle = setTimeout(measure, 600);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      if (raf) cancelAnimationFrame(raf);
+      clearTimeout(settle);
+    };
   }, []);
 
   return (

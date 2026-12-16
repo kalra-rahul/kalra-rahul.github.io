@@ -14,23 +14,26 @@ import BackToTop from "./components/BackToTop";
 
 const App = () => {
   return (
-    <>
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Skills />
-        <Services />
-        <Projects />
-        <Journey />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
-      <BackToTop />
-    </>
+    <div className="relative min-h-screen">
+      <div aria-hidden="true" className="bg-fx" />
+      <div className="relative z-10">
+        <ScrollProgress />
+        <Navbar />
+        <main>
+          <Hero />
+          <Marquee />
+          <About />
+          <Skills />
+          <Services />
+          <Projects />
+          <Journey />
+          <Testimonials />
+          <Contact />
+        </main>
+        <Footer />
+        <BackToTop />
+      </div>
+    </div>
   );
 };
 

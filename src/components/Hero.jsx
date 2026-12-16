@@ -55,8 +55,8 @@ const Hero = () => {
   return (
     <section id="home" className="relative overflow-hidden pb-16 pt-28 md:pt-36">
       <div className="pointer-events-none absolute inset-0 grid-lines" />
-      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 animate-float-slow rounded-full bg-accent/25 blur-[110px]" />
-      <div className="pointer-events-none absolute right-0 top-40 h-80 w-80 animate-float rounded-full bg-accent-pink/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-accent/20 blur-[80px]" />
+      <div className="pointer-events-none absolute right-0 top-40 h-80 w-80 rounded-full bg-accent-pink/15 blur-[90px]" />
 
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="animate-fade-up">
@@ -69,13 +69,13 @@ const Hero = () => {
           </span>
 
           <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Hi, I'm Rahul Kalra.
-            <br />
-            I build{" "}
-            <span className="block sm:inline">
+            Hi, I'm <span className="gradient-text">Rahul Kalra</span>.
+          </h1>
+          <div className="mt-2 flex h-[1.6em] items-center overflow-hidden font-display text-xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+            <span className="whitespace-nowrap">
               <TypingRoles roles={profile.roles} />
             </span>
-          </h1>
+          </div>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
             {profile.tagline}
@@ -117,7 +117,7 @@ const Hero = () => {
         </div>
 
         <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:150ms]">
-          <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-accent-gradient opacity-20 blur-2xl" />
+          <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-accent-gradient opacity-20 blur-xl" />
           <div className="absolute -right-4 -top-4 -z-10 h-24 w-24 animate-spin-slow rounded-full border border-dashed border-white/20" />
 
           <div className="relative overflow-hidden rounded-[2.25rem] border border-white/20 bg-gradient-to-br from-rose-100 via-amber-100 to-orange-200 p-2 shadow-card">
@@ -125,12 +125,13 @@ const Hero = () => {
               <img
                 src={hero}
                 alt="Rahul Kalra"
+                decoding="async"
                 className="portrait-blend h-[26rem] w-full object-cover object-top sm:h-[30rem]"
               />
             </div>
           </div>
 
-          <div className="absolute -left-5 top-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-800/90 px-4 py-3 shadow-card backdrop-blur-xl animate-float">
+          <div className="absolute -left-5 top-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-800 px-4 py-3 shadow-card animate-float">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent/20 text-accent-light">
               <Briefcase size={17} />
             </span>
@@ -140,7 +141,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="absolute -right-4 top-1/2 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-800/90 px-4 py-3 shadow-card backdrop-blur-xl animate-float-slow">
+          <div className="absolute -right-4 top-1/2 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-800 px-4 py-3 shadow-card animate-float-slow">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent-pink/20 text-accent-pink">
               <Sparkles size={17} />
             </span>
@@ -150,7 +151,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="absolute -bottom-4 left-6 flex items-center gap-2 rounded-2xl border border-white/10 bg-ink-800/90 px-4 py-3 shadow-card backdrop-blur-xl">
+          <div className="absolute -bottom-4 left-6 flex items-center gap-2 rounded-2xl border border-white/10 bg-ink-800 px-4 py-3 shadow-card">
             <div className="flex text-amber-400">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} size={14} fill="currentColor" />
